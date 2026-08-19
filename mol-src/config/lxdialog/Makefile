@@ -4,7 +4,7 @@ include ../Makefile.top
 PROGRAMS	:= lxdialog
 lxdialog-OBJS	:= checklist.o menubox.o textbox.o yesno.o inputbox.o \
 		   util.o lxdialog.o msgbox.o
-lxdialog-LIBS   := -lncurses
+lxdialog-LIBS   := -lncurses -ltinfo
 
 CFLAGS		+= -DLOCALE 
 
