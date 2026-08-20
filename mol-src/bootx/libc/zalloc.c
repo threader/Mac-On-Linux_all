@@ -55,7 +55,7 @@ static zmem *zalloced;
 static zmem *zavailable;
 static short availableNodes, allocedNodes, totalNodes;
 static char *zalloc_base;
-static void (*zerror)();
+static void (*zerror)(char *);
 
 static void zallocate(char *start,int size);
 static void zinsert(zmem *zp, int ndx);
@@ -83,7 +83,7 @@ void malloc_init(char *start, int size)
 	allocedNodes = 0;
 }
 
-void malloc_error_init(void (*error_fn)())
+void malloc_error_init(void (*error_fn)(char *))
 {
     zerror = error_fn;
 }

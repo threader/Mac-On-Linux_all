@@ -3,7 +3,7 @@
 #include "vec_wrap.h"
 
 /* Read */
-int wrap_read(bdev_desc_t *bdev, struct iovec *vec, int count)
+int wrap_read(bdev_desc_t *bdev, const struct iovec *vec, int count)
 {
 	int i;
 	u8 *buf, *buf_p;
@@ -41,7 +41,7 @@ int wrap_read(bdev_desc_t *bdev, struct iovec *vec, int count)
 }
 
 /* Write */
-int wrap_write(bdev_desc_t *bdev, struct iovec *vec, int count)
+int wrap_write(bdev_desc_t *bdev, const struct iovec *vec, int count)
 {
 	int i;
 	u8 *buf, *buf_p;

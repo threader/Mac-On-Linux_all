@@ -28,11 +28,11 @@ int raw_seek(bdev_desc_t *bdev, long block, long offset) {
 }
 
 /* Read "count" blocks */
-int raw_read(bdev_desc_t *bdev, struct iovec * vec, int count) {
+int raw_read(bdev_desc_t *bdev, const struct iovec * vec, int count) {
 	return readv(bdev->fd, vec, count);
 }
 
 /* Write "count" blocks */
-int raw_write(bdev_desc_t *bdev, struct iovec * vec, int count) {
+int raw_write(bdev_desc_t *bdev, const struct iovec * vec, int count) {
 	return writev(bdev->fd, vec, count);
 }
