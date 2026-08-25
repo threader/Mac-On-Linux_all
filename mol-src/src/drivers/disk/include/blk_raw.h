@@ -34,8 +34,8 @@
 
 /* Function declarations */
 int raw_open(int fd, bdev_desc_t *bdev);
-int raw_read(bdev_desc_t *bdev, struct iovec *vec, int nb_sectors);
-int raw_write(bdev_desc_t *bdev, struct iovec *vec, int nb_sectors);
+int raw_read(bdev_desc_t *bdev, const struct iovec *vec, int nb_sectors);
+int raw_write(bdev_desc_t *bdev, const struct iovec *vec, int nb_sectors);
 int raw_seek(bdev_desc_t *bdev, long block, long offset);
 
 #endif

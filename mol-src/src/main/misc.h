@@ -19,8 +19,9 @@
 
 /* arch/misc.c */
 #ifdef __linux__
+#include <ucontext.h>
 extern void	signal_handler( int sig_num, siginfo_t *sinfo,
-				struct ucontext *puc, ulong rt_sf );
+				ucontext_t *puc, ulong rt_sf );
 #else
 extern void	signal_handler( int sig_num );
 #endif

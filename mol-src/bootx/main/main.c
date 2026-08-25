@@ -575,7 +575,7 @@ entry( void )
 	CloseProm();
 	
 	// Start kernel
-	(*(void(*)())gKernelEntryPoint)( gBootArgsAddr, kMacOSXSignature );
+	(*(void(*)(long, long))gKernelEntryPoint)( gBootArgsAddr, kMacOSXSignature );
 
 	fail_to_boot("bootx_startup returned (should not happen)\n");
 }

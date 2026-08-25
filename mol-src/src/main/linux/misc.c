@@ -68,7 +68,7 @@ backtrace( int nip )
 #endif
 
 void 
-signal_handler( int sig_num, siginfo_t *sinfo, struct ucontext *puc, ulong rt_sf )
+signal_handler( int sig_num, siginfo_t *sinfo, ucontext_t *puc, ulong rt_sf )
 {
 	/* handles SIGINT, SIGPIPE */
 	if( common_signal_handler(sig_num) )

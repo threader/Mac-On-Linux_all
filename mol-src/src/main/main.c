@@ -17,6 +17,7 @@
 #include "mol_config.h"
 
 #include <signal.h>
+#include <string.h>
 #include "memory.h"
 #include "wrapper.h"
 #include "promif.h"
@@ -111,8 +112,8 @@ common_signal_handler( int sig_num )
 	time_t cur;
 	
 	if( sig_num != SIGINT && sig_num != SIGTRAP ) {
-		aprint("***** SIGNAL %d [%s] in thread %s *****\n", 
-		       sig_num, (sig_num < NSIG)? sys_siglist[sig_num]:"?",
+		aprint("***** SIGNAL %d [%s] in thread %s *****\n",
+		       sig_num, strsignal(sig_num),
 		       get_thread_name() );
 	}
 

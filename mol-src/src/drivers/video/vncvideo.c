@@ -98,9 +98,11 @@ typedef unsigned int    CARD32;
 SET_VERBOSE_NAME("vncvideo");
 
 typedef unsigned char   uint8;
+#if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
 typedef int             bool;
 #define false   	0
 #define true    	1
+#endif
 
 #define ADBKeyDown( ch ) PE_adb_key_event( (ch & 0x7f), VNC_RAW_KEYCODE | (ch & 0x7f) )
 #define ADBKeyUp( ch ) PE_adb_key_event( (ch | 0x80), VNC_RAW_KEYCODE | (ch & 0x7f) )

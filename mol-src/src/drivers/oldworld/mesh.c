@@ -1214,7 +1214,7 @@ mesh_init( void )
 	}
 
 	pthread_mutexattr_init( &mutex_attr );
-	pthread_mutexattr_setkind_np( &mutex_attr, PTHREAD_MUTEX_RECURSIVE_NP );
+	pthread_mutexattr_settype( &mutex_attr, PTHREAD_MUTEX_RECURSIVE );
 	pthread_mutex_init( &sc->lock_mutex, &mutex_attr );
 	pthread_mutexattr_destroy( &mutex_attr );
 

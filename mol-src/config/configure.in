@@ -114,7 +114,11 @@ test $CLEARENV = yes && {
 
 HAVE_NCURSES=y
 AC_CHECK_HEADER(ncurses.h,
-  [NCURSES_LIBS=-lncurses],
+  [NCURSES_LIBS=-lncurses
+   if echo 'int main(void){return 0;}' | $CC -x c - -ltinfo -o conftest.tinfo >/dev/null 2>&1; then
+     NCURSES_LIBS="$NCURSES_LIBS -ltinfo"
+   fi
+   rm -f conftest.tinfo],
     if test -f /sw/include/ncurses.h ; then
       NCURSES_INCLUDES=-I/sw/include/
       NCURSES_LIBS='-L/sw/lib/ -lncurses'

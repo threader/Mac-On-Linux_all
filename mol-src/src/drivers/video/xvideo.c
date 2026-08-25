@@ -56,7 +56,9 @@
 #define CLIENT_LE24_SWAP
 
 typedef unsigned char	uint8;
+#if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || __STDC_VERSION__ < 202311L)
 typedef int		bool;
+#endif
 
 #define false		False
 #define true		True

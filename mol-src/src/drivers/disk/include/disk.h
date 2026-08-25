@@ -51,12 +51,12 @@ typedef struct bdev_desc {
 	ulong			mdb_checksum;
 	ulong			name_checksum;
 
-	int 			(*read)();		/* Read from disk image */
-	int 			(*write)();		/* Write to disk image */
-	int 			(*seek)();		/* Seek in disk image */
-	int			(*real_read)();		/* Read to use if wrapped */
-	int			(*real_write)();	/* Write to use if wrapped */
-	void			(*close)();		/* Close device */
+	int 			(*read)(struct bdev_desc *bdev, const struct iovec *vec, int count);		/* Read from disk image */
+	int 			(*write)(struct bdev_desc *bdev, const struct iovec *vec, int count);	/* Write to disk image */
+	int 			(*seek)(struct bdev_desc *bdev, long block, long offset);		/* Seek in disk image */
+	int			(*real_read)(struct bdev_desc *bdev, u8 *buf, int nb_bytes);		/* Read to use if wrapped */
+	int			(*real_write)(struct bdev_desc *bdev, u8 *buf, int nb_bytes);		/* Write to use if wrapped */
+	void			(*close)(struct bdev_desc *bdev);					/* Close device */
 
 	void 			* priv;		/* Driver specific private structures */
 

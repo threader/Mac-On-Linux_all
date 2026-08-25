@@ -72,7 +72,7 @@ extern long strtol(const char *nptr, char **endptr, register int base);
 
 // zalloc.c
 extern void malloc_init(char *start, int size);
-extern void malloc_error_init(void (*error_fn)());
+extern void malloc_error_init(void (*error_fn)(char *));
 extern void *malloc(size_t size);
 extern void free(void *pointer);
 extern void *realloc(void *start, size_t newsize);

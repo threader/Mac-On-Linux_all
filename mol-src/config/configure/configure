@@ -3782,6 +3782,10 @@ HAVE_NCURSES=y
 ac_fn_c_check_header_mongrel "$LINENO" "ncurses.h" "ac_cv_header_ncurses_h" "$ac_includes_default"
 if test "x$ac_cv_header_ncurses_h" = xyes; then :
   NCURSES_LIBS=-lncurses
+  if echo 'int main(void){return 0;}' | $CC -x c - -ltinfo -o conftest.tinfo >/dev/null 2>&1; then
+    NCURSES_LIBS="$NCURSES_LIBS -ltinfo"
+  fi
+  rm -f conftest.tinfo
 else
   if test -f /sw/include/ncurses.h ; then
       NCURSES_INCLUDES=-I/sw/include/

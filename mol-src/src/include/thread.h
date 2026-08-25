@@ -20,11 +20,6 @@
 
 #include <pthread.h>
 
-#if 1
-/* Not defined in <ptherad.h> any more? */
-extern int		pthread_mutexattr_setkind_np( pthread_mutexattr_t *attr, int kind );
-#endif
-
 extern void		threadpool_init( void );
 extern void		threadpool_cleanup( void );
 
